@@ -1,0 +1,3 @@
+"""
+AI StudyMate application package.
+"""
