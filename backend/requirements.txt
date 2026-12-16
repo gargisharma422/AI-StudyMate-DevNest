@@ -1,1 +1,14 @@
+# AI StudyMate - Backend Dependencies
 
+# Web framework
+fastapi
+uvicorn
+
+# PDF text extraction
+pypdf
+
+# Environment variables
+python-dotenv
+
+# Data validation
+pydantic
