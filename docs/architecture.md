@@ -1,75 +1,50 @@
 # AI StudyMate – System Architecture
 
-## 1. Architecture Overview
+## Architecture Overview
 
-AI StudyMate follows a modular web application architecture. It is designed to allow students to upload study documents, interact with their content, and access learning tools.
+The system follows a document-based Retrieval-Augmented Generation (RAG) workflow.
 
-## 2. Architecture Diagram
+## System Architecture Diagram
 
 ```mermaid
 flowchart TD
-    A[Student / User] --> B[Web Frontend - Planned]
-
-    B --> C[FastAPI Backend]
-
-    C --> D[PDF Upload API]
-    D --> E[PDF Text Extraction - PyPDF]
-
-    E --> F[Page-wise Extracted Text]
-
-    F --> G[Text Chunking - Planned]
-    G --> H[Document Retrieval - Planned]
-
-    H --> I[LLM Integration - Planned]
-    I --> J[Document-based Q&A]
-
-    I --> K[Summaries and Explanations]
-    I --> L[Quiz and Flashcard Generation]
-
-    L --> M[SQLite Database - Planned]
-    M --> N[Scores and Weak Topic Tracking]
+    A[Student / User] --> B[Streamlit Web Interface]
+    B --> C[PDF Upload]
+    C --> D[PDF Text Extraction - PyMuPDF]
+    D --> E[Text Chunking]
+    E --> F[Embedding Generation - Sentence Transformers]
+    F --> G[Vector Storage - ChromaDB]
+    
+    H[Student Question] --> I[Query Embedding]
+    I --> J[Relevant Chunk Retrieval]
+    G --> J
+    J --> K[LLM API]
+    
+    K --> L[Document-Based Q&A]
+    K --> M[Simple Explanations and Summaries]
+    K --> N[Quiz and Flashcard Generation]
+    
+    N --> O[Quiz Evaluation]
+    O --> P[Progress Tracking - SQLite]
+    P --> Q[Weak Topic Identification]
 ```
 
-## 3. Main Components
+## Component Description
 
-### User Interface
-A web interface where students will upload PDFs and access learning features. (Planned)
+1. **Streamlit Interface:** Allows students to upload PDFs and interact with the application.
+2. **PDF Extraction:** Extracts text and page numbers from uploaded documents.
+3. **Text Chunking:** Divides extracted text into smaller meaningful sections.
+4. **Embedding Generation:** Converts text into numerical representations.
+5. **ChromaDB:** Stores embeddings and document metadata.
+6. **Retrieval:** Finds relevant document chunks based on student questions.
+7. **LLM API:** Generates answers using retrieved document content.
+8. **Learning Features:** Provides explanations, summaries, quizzes, and flashcards.
+9. **SQLite:** Stores quiz scores and weak-topic information.
 
-### Backend
-FastAPI handles API requests and document processing.
+## Grounding and Accuracy
 
-### PDF Processing
-PyPDF extracts text from uploaded PDF documents along with page numbers. (Implemented and tested)
+The application will generate answers using relevant content from uploaded PDFs. Each answer should include its source filename and page reference. If the requested information is unavailable in the uploaded document, the application should clearly state that it could not find the information.
 
-### Document Retrieval
-Extracted text will be divided into smaller chunks to retrieve relevant information. (Planned)
+## Implementation Status
 
-### AI Processing
-An LLM integration will support document-based questions, explanations, summaries, quizzes, and flashcards. (Planned)
-
-### Database
-SQLite will store quiz scores, progress, and weak-topic information. (Planned)
-
-## 4. Current Architecture Status
-
-Implemented:
-- FastAPI backend
-- PDF upload endpoint
-- Page-wise PDF text extraction
-- Health check endpoint
-
-Planned:
-- Frontend website
-- Text chunking and retrieval
-- LLM integration
-- Q&A and learning features
-- SQLite database
-
-## 5. Data Flow
-
-1. Student uploads a PDF.
-2. Backend receives the document.
-3. PyPDF extracts text page by page.
-4. Extracted text is prepared for future chunking and retrieval.
-5. Retrieved content will be used for AI-powered learning features.
-6. Quiz results and learning progress will be stored in SQLite.
+This architecture represents the planned final system. The initial FastAPI and PyPDF prototype has been tested; the remaining components are planned for development.
