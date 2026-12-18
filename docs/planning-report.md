@@ -200,6 +200,10 @@ The initial GitHub repository and project structure have been created.
 A preliminary FastAPI backend prototype has been implemented and tested. Basic health checking and PDF text extraction have been verified.
 
 The final proposed technology stack and remaining application modules are planned for implementation after the first project review.
+- The health-check API has been tested successfully.
+- PDF upload and page-wise text extraction have been implemented and tested successfully.
+- Project documentation and the architecture diagram have been prepared.
+- Advanced AI features such as embeddings, vector search, LLM-based Q&A, quizzes, and progress tracking are planned for the next development phases.gi
 
 ---
 

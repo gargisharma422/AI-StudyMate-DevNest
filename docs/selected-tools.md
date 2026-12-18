@@ -67,4 +67,3 @@ An LLM-based solution will be selected for document-based question answering, ex
 - API keys must not be uploaded to GitHub.
 - Sensitive configuration will be stored in environment variables.
 - A `.env` file will be excluded from version control.
--
