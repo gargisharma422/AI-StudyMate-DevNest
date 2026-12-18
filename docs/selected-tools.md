@@ -1,69 +1,51 @@
-# AI StudyMate – Selected Tools and Technologies
+# AI StudyMate - Selected Tools and Technologies
 
 ## 1. Programming Language
-**Python**
+- Python: Main programming language for backend development, PDF processing, AI integration, and application logic.
 
-Python is used for backend development, PDF processing, document handling, and future AI integration.
+## 2. Frontend
+- Streamlit: To develop an interactive web interface where students can upload PDFs, ask questions, and access learning features.
 
-## 2. Backend Framework
-**FastAPI**
-
-FastAPI is used to build REST APIs for PDF uploads, document processing, and future AI-powered features.
-
-## 3. API Server
-**Uvicorn**
-
-Uvicorn runs the FastAPI application locally and serves API requests.
+## 3. Backend
+- FastAPI: To handle API requests, PDF uploads, and backend operations.
+- Uvicorn: To run the FastAPI application.
 
 ## 4. PDF Processing
-**PyPDF**
+- PyPDF: To extract text from PDF documents page by page.
+- Reason: Basic PDF extraction has already been implemented and tested successfully.
 
-PyPDF is used to read PDF documents and extract text page by page.
+## 5. Embedding Model
+- Sentence Transformers: To convert document chunks and user queries into numerical embeddings for semantic search.
 
-## 5. File Upload Handling
-**Python Multipart**
+## 6. Vector Database
+- FAISS: To store and search document embeddings efficiently.
 
-This package supports uploading PDF files through API endpoints.
+## 7. LLM Integration
+- LLM API: To generate document-based answers, explanations, summaries, quizzes, and flashcards.
+- Provider: To be finalized based on availability and project requirements.
 
-## 6. Data Validation
-**Pydantic**
+## 8. Database
+- SQLite: To store quiz scores, learning progress, and weak-topic information.
 
-Pydantic is used for validating structured data and API request/response models.
+## 9. Development Tools
+- Visual Studio Code: Code editor.
+- Git and GitHub: Version control and project repository.
+- Python Virtual Environment: Dependency management.
 
-## 7. Environment Configuration
-**Python Dotenv**
+## 10. Current Implementation Status
 
-Python Dotenv will help manage environment variables and configuration securely.
+### Implemented and Tested
+- FastAPI backend setup.
+- Health-check API.
+- PDF upload endpoint.
+- Page-wise PDF text extraction.
 
-## 8. Database (Planned)
-**SQLite**
+### Planned for Development
+- Streamlit web interface.
+- Text chunking and embeddings.
+- FAISS vector search.
+- LLM-based question answering.
+- Summaries, quizzes, and flashcards.
+- SQLite progress tracking.
 
-SQLite is planned for storing quiz scores, learning progress, and weak-topic information.
-
-## 9. Frontend (To Be Finalized)
-A web-based frontend will be developed to provide students with an interface for uploading documents and accessing learning features.
-
-## 10. AI Integration (Planned)
-An LLM-based solution will be selected for document-based question answering, explanations, summaries, quizzes, and flashcards.
-
-## 11. Development Tools
-- Visual Studio Code – Code editor.
-- Git and GitHub – Version control and project hosting.
-- FastAPI Swagger UI – API testing and documentation.
-
-## 12. Current Implementation Status
-
-| Tool | Purpose | Status |
-|---|---|---|
-| Python | Programming | Selected |
-| FastAPI | Backend | Implemented |
-| Uvicorn | API server | Working |
-| PyPDF | PDF extraction | Tested |
-| SQLite | Data storage | Planned |
-| Frontend | Website interface | To be finalized |
-| LLM | AI features | To be finalized |
-
-## 13. Security Considerations
-- API keys must not be uploaded to GitHub.
-- Sensitive configuration will be stored in environment variables.
-- A `.env` file will be excluded from version control.
+**Note:** The selected stack is the proposed development plan. Planned components have not yet been implemented.
